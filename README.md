@@ -3,7 +3,7 @@
 تطبيق للقرآن الكريم: مصحف وتلاوة وتفسير، بلا إعلانات ولا تتبع ولا حساب.
 
 - **نسخة الويب:** https://eyadbuilds.github.io/siraj/
-- **ملف الأندرويد (APK):** https://github.com/eyadbuilds/siraj/releases/download/v1.6.0/siraj.apk
+- **ملف الأندرويد (APK):** https://github.com/eyadbuilds/siraj/releases/download/v1.6.1/siraj.apk
 
 ## المزايا
 - المصحف كاملاً بالخط العثماني، مع تكبير الخط وعلامات الحفظ والنسخ والمشاركة
