@@ -3,7 +3,7 @@
 تطبيق استماع للقرآن الكريم، بلا إعلانات ولا تتبع.
 
 - **نسخة الويب:** https://eyadbuilds.github.io/siraj/
-- **ملف الأندرويد (APK):** https://github.com/eyadbuilds/siraj/releases/download/v1.0.0/siraj.apk
+- **ملف الأندرويد (APK):** https://github.com/eyadbuilds/siraj/releases/download/v1.0.1/siraj.apk
 
 ## المصادر
 - التلاوات: mp3quran.net
