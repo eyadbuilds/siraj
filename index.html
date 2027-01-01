@@ -1484,7 +1484,7 @@ SCREENS.more=function(){
     moreRow('goTasbeeh',t('tasbeeh'),'','tasbeeh')+
     moreRow('goDownloads',t('downloads'),n(dlList().filter(function(d){return d.state==='done'}).length),'dl')+
     moreRow('goSettings',t('settings'),'','settings')+
-    moreRow('goAbout',t('about'),t('version')+' 1.5.0','about')+
+    moreRow('goAbout',t('about'),t('version')+' 1.6.1','about')+
   '</div>';
 };
 SCREENS.settings=function(){
@@ -1554,7 +1554,7 @@ SCREENS.about=function(){
     '<div class="about-h">'+esc(t('about'))+'</div>'+
     '<p class="about-p">سراج — رفيقك مع القرآن. بلا إعلانات، بلا تتبع، بلا حساب، ويعمل بلا إنترنت بعد التحميل.</p>'+
     '<p class="about-p">'+esc(t('credit'))+': <b>اياد وائل</b></p>'+
-    '<p class="about-p">'+esc(t('version'))+': 1.5.0</p>'+
+    '<p class="about-p">'+esc(t('version'))+': 1.6.1</p>'+
   '</div></div>';
 };
 SCREENS.fav=function(){
@@ -2285,7 +2285,7 @@ function shareCardImage(){
 /* ---------------- backup + export ---------------- */
 var BACKUP_KEYS=['fav','marks','hifz','stats','ach','last','wird','khatmaPage','tasbeeh','favAdhkar','city','reciter','ayahReciter','trans','lang','theme','rf','font'];
 function backupJSON(){
-  var o={app:'siraj',version:'1.5.0',at:new Date().toISOString(),state:{}};
+  var o={app:'siraj',version:'1.6.1',at:new Date().toISOString(),state:{}};
   BACKUP_KEYS.forEach(function(k){if(st[k]!==undefined)o.state[k]=st[k]});
   return JSON.stringify(o,null,1);
 }
