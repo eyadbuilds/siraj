@@ -268,13 +268,13 @@ body.is-playing .art-ring{animation:pulse 4.5s ease-in-out infinite}
   font-size:calc(12.5px*var(--fs));padding:4px 10px;border-radius:10px;
 }
 .p-reciter svg{width:13px;height:13px;opacity:.7}
-.seekwrap{width:100%;margin-top:22px}
+.seekwrap{width:100%;margin-top:22px;direction:ltr}
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:100%;height:22px;background:none;outline:none;display:block;
 }
 input[type=range]::-webkit-slider-runnable-track{
   height:4px;border-radius:4px;
-  background:linear-gradient(to left,var(--gold) 0%,var(--gold) var(--p,0%),var(--surface-2) var(--p,0%),var(--surface-2) 100%);
+  background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--p,0%),var(--surface-2) var(--p,0%),var(--surface-2) 100%);
 }
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;
@@ -537,7 +537,7 @@ html[data-theme="light"] .seg button.on{background:var(--green);color:#fff}
         </div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
-      <div class="set-version" id="setVersion">سراج · إصدار ١٫٠٫٠</div>
+      <div class="set-version" id="setVersion">سراج · إصدار ١٫٠٫١</div>
     </div>
   </section>
 
@@ -571,14 +571,14 @@ html[data-theme="light"] .seg button.on{background:var(--green);color:#fff}
         <p>سراج — تطبيق استماع للقرآن الكريم بلا تشويش، بواجهة عربية كاملة.</p>
         <p class="about-credit">تصميم وتطوير: <b>اياد وائل</b></p>
       </div>
-      <a class="about-dl" id="apkCard" href="https://github.com/eyadbuilds/siraj/releases/download/v1.0.0/siraj.apk">
+      <a class="about-dl" id="apkCard" href="https://github.com/eyadbuilds/siraj/releases/download/v1.0.1/siraj.apk">
         <div>
           <div class="about-dl-t">نسخة أندرويد</div>
           <div class="about-dl-s">نزّل التطبيق كملف APK واحد</div>
         </div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18h14"/></svg>
       </a>
-      <div class="about-foot">الإصدار ١٫٠٫٠</div>
+      <div class="about-foot">الإصدار ١٫٠٫١</div>
     </div>
   </section>
 
@@ -600,7 +600,7 @@ var AR='٠١٢٣٤٥٦٧٨٩';
 function ar(v){return String(v).replace(/[0-9]/g,function(d){return AR[+d]})}
 function pad3(n){var s=''+n;while(s.length<3)s='0'+s;return s}
 function fmt(ms){ms=Math.max(0,ms||0);var t=Math.floor(ms/1000);var m=Math.floor(t/60);var s=t%60;
-  return ar(m)+':'+(s<10?'0':'')+ar(s)}
+  return ar(m)+':'+(s<10?AR[0]:'')+ar(s)}
 function fmtSize(b){if(!b)return'';if(b>1048576)return ar((b/1048576).toFixed(1))+' م.ب';return ar(Math.round(b/1024))+' ك.ب'}
 
 var store={
@@ -965,7 +965,7 @@ function paintReciters(){
     li.className='rec'+(i===st.reciter?' on':'');
     li.dataset.i=i;
     li.innerHTML='<div class="rec-ava">'+r.name.replace(/^ال/,'').slice(0,1)+'</div>'+
-      '<div class="rec-nm">'+r.name+'<div class="rec-sub">'+r.rewaya+' · ١١٤ سورة</div></div>'+
+      '<div class="rec-nm">'+r.name+'</div>'+
       '<div class="rec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>';
     ul.appendChild(li);
   });
