@@ -416,7 +416,8 @@ var DICT={ar:{
  share_card:'بطاقة الآية',save_image:'حفظ الصورة',share_image:'مشاركة الصورة',card_saved:'اتحفظت الصورة',card_fail:'مش قادر أحفظ الصورة',loading:'لحظة…',
  backup:'نسخة احتياطية',backup_sub:'المفضلة والعلامات وتقدمك في ملف',restore:'استعادة نسخة',export_notes:'تصدير العلامات',backup_saved:'اتحفظت النسخة الاحتياطية',backup_restored:'تمت استعادة البيانات',backup_bad:'الملف مش صالح',backup_fail:'مش قادر أكتب الملف',no_backup:'مفيش نسخة محفوظة على الجهاز',notes_saved:'اتصدرت العلامات',data_group:'البيانات',
  asma_search:'ابحث في الأسماء',no_name_results:'مفيش اسم بالبحث ده',
- audio_error:'تعذر تشغيل التلاوة — اتأكد من الاتصال',retry:'حاول تاني',prayer_error:'مش قادر أجيب المواقيت — اتأكد من الاتصال',pages_read:'صفحات قرأتها',ayahs_read:'آيات قرأتها',surahs_done:'سور أكملتها',streak:'أيام متتابعة',week:'هذا الأسبوع',today_lbl:'اليوم',
+ audio_error:'تعذر تشغيل التلاوة — اتأكد من الاتصال',
+ notif_group:'التنبيهات',notif_prayer:'تنبيهات الصلاة',notif_adhkar:'تذكير الأذكار',notif_note:'مقفولة افتراضياً وبتشتغل لما تفتحها',notif_on:'مفعّلة',notif_off:'مقفولة',notif_denied:'التنبيهات مقفولة من إعدادات الجهاز',choose_backup:'اختار ملف النسخة الاحتياطية',retry:'حاول تاني',prayer_error:'مش قادر أجيب المواقيت — اتأكد من الاتصال',pages_read:'صفحات قرأتها',ayahs_read:'آيات قرأتها',surahs_done:'سور أكملتها',streak:'أيام متتابعة',week:'هذا الأسبوع',today_lbl:'اليوم',
  achievements:'الإنجازات',earned:'مكتسب',locked:'مغلق',asma:'أسماء الله الحسنى',khatma_calc:'حاسبة الختمة والورد',
  tafsir:'التفسير',translation:'الترجمة',trans_off:'بدون ترجمة',source:'المصدر',bookmarks_n:'علامات',context:'السياق',
  calc_days:'عدد الأيام',calc_pages:'صفحات في اليوم',calc_result:'النتيجة',days_needed:'تحتاج',pages_per_day:'صفحات يومياً',start_from:'من صفحة',
@@ -460,7 +461,8 @@ var DICT={ar:{
  share_card:'Ayah card',save_image:'Save image',share_image:'Share image',card_saved:'Image saved',card_fail:'Could not save the image',loading:'One moment…',
  backup:'Backup',backup_sub:'favourites, bookmarks and progress in one file',restore:'Restore',export_notes:'Export bookmarks',backup_saved:'Backup saved',backup_restored:'Data restored',backup_bad:'That file is not valid',backup_fail:'Could not write the file',no_backup:'No backup on this device',notes_saved:'Bookmarks exported',data_group:'Data',
  asma_search:'Search the names',no_name_results:'No name matches that',
- audio_error:'Could not play the recitation — check your connection',retry:'Try again',prayer_error:'Could not load prayer times — check your connection',pages_read:'Pages read',ayahs_read:'Ayahs read',surahs_done:'Surahs completed',streak:'Day streak',week:'This week',today_lbl:'Today',
+ audio_error:'Could not play the recitation — check your connection',
+ notif_group:'Reminders',notif_prayer:'Prayer time alerts',notif_adhkar:'Adhkar reminders',notif_note:'Off by default, on when you switch them on',notif_on:'On',notif_off:'Off',notif_denied:'Notifications are blocked in the device settings',choose_backup:'Pick the backup file',retry:'Try again',prayer_error:'Could not load prayer times — check your connection',pages_read:'Pages read',ayahs_read:'Ayahs read',surahs_done:'Surahs completed',streak:'Day streak',week:'This week',today_lbl:'Today',
  achievements:'Achievements',earned:'Earned',locked:'Locked',asma:'Names of Allah',khatma_calc:'Khatma & wird calculator',
  tafsir:'Tafsir',translation:'Translation',trans_off:'No translation',source:'Source',bookmarks_n:'Bookmarks',context:'Context',
  calc_days:'Days',calc_pages:'Pages per day',calc_result:'Result',days_needed:'You need',pages_per_day:'pages per day',start_from:'From page',
@@ -879,6 +881,7 @@ function readerAfterRender(){
     var kk=s+':'+k;
     if(!seenThisSession[kk]){seenThisSession[kk]=1;wirdBump(1);trackRead(s,k)}
   }
+  if(pendingAnchor){var pa=pendingAnchor;pendingAnchor=null;setTimeout(function(){restoreReaderAnchor(pa)},40)}
   var scr=$('#screen');
   var last=0;
   scr.onscroll=function(){
@@ -1399,7 +1402,7 @@ SCREENS.more=function(){
     moreRow('goTasbeeh',t('tasbeeh'),'','tasbeeh')+
     moreRow('goDownloads',t('downloads'),n(dlList().filter(function(d){return d.state==='done'}).length),'dl')+
     moreRow('goSettings',t('settings'),'','settings')+
-    moreRow('goAbout',t('about'),t('version')+' 1.3.0','about')+
+    moreRow('goAbout',t('about'),t('version')+' 1.4.0','about')+
   '</div>';
 };
 SCREENS.settings=function(){
@@ -1437,6 +1440,12 @@ SCREENS.settings=function(){
     '<div class="setrow"><div class="k">'+esc(t('reset_data'))+'</div><button class="btn sm ghost" data-act="resetData">'+esc(t('reset'))+'</button></div>'+
   '</div>'+
   '<div class="setgroup">'+
+    '<div class="setrow"><div><div class="k">'+esc(t('notif_prayer'))+'</div><div class="h">'+esc(t('notif_note'))+'</div></div>'+
+      '<button class="btn sm '+(st.notifPrayer?'gold':'ghost')+'" data-act="togglePrayerNotif">'+esc(st.notifPrayer?t('notif_on'):t('notif_off'))+'</button></div>'+
+    '<div class="setrow"><div class="k">'+esc(t('notif_adhkar'))+'</div>'+
+      '<button class="btn sm '+(st.notifAdhkar?'gold':'ghost')+'" data-act="toggleAdhkarNotif">'+esc(st.notifAdhkar?t('notif_on'):t('notif_off'))+'</button></div>'+
+  '</div>'+
+  '<div class="setgroup">'+
     '<div class="setrow"><div><div class="k">'+esc(t('backup'))+'</div><div class="h">'+esc(t('backup_sub'))+'</div></div><button class="btn sm ghost" data-act="backup">'+esc(t('backup'))+'</button></div>'+
     '<div class="setrow"><div class="k">'+esc(t('restore'))+'</div><button class="btn sm ghost" data-act="restore">'+esc(t('restore'))+'</button></div>'+
     '<div class="setrow"><div class="k">'+esc(t('export_notes'))+'</div><button class="btn sm ghost" data-act="exportNotes">'+esc(t('export_notes'))+'</button></div>'+
@@ -1463,7 +1472,7 @@ SCREENS.about=function(){
     '<div class="about-h">'+esc(t('about'))+'</div>'+
     '<p class="about-p">سراج — رفيقك مع القرآن. بلا إعلانات، بلا تتبع، بلا حساب، ويعمل بلا إنترنت بعد التحميل.</p>'+
     '<p class="about-p">'+esc(t('credit'))+': <b>اياد وائل</b></p>'+
-    '<p class="about-p">'+esc(t('version'))+': 1.3.0</p>'+
+    '<p class="about-p">'+esc(t('version'))+': 1.4.0</p>'+
   '</div></div>';
 };
 SCREENS.fav=function(){
@@ -1531,6 +1540,16 @@ var ACT={
   exportNotes:function(){doExportNotes()},
   openAsma:function(el){openName(+el.dataset.i)},
   copyName:function(el){var a=ASMA[+el.dataset.i];if(a)copyText(a.n+' — '+a.m)},
+  togglePrayerNotif:function(){
+    st.notifPrayer=!st.notifPrayer;save();
+    if(st.notifPrayer&&window.SirajNative&&window.SirajNative.requestNotifPermission)window.SirajNative.requestNotifPermission();
+    applyNotifSettings();render();toast(st.notifPrayer?t('notif_on'):t('notif_off'));
+  },
+  toggleAdhkarNotif:function(){
+    st.notifAdhkar=!st.notifAdhkar;save();
+    if(st.notifAdhkar&&window.SirajNative&&window.SirajNative.requestNotifPermission)window.SirajNative.requestNotifPermission();
+    applyNotifSettings();render();toast(st.notifAdhkar?t('notif_on'):t('notif_off'));
+  },
   retryPrayer:function(){window.__prayerErr=0;loadPrayer(function(){render()});toast(t('loading'))},
   back:function(){back()},
   goSettings:function(){go('settings')},
@@ -1590,8 +1609,22 @@ var ACT={
   jumpPage:function(){var v=+($('#jumpPage')||{}).value;if(!v)return;var r=findPage(Math.min(604,Math.max(1,v)));closeAllSheets();go('reader',r)},
   jumpJuz:function(){var v=+($('#jumpJuz')||{}).value;if(!v)return;var r=findJuz(Math.min(30,Math.max(1,v)));closeAllSheets();go('reader',r)},
   jumpHizb:function(){var v=+($('#jumpHizb')||{}).value;if(!v)return;var r=findHizb(Math.min(240,Math.max(1,v)));closeAllSheets();go('reader',r)},
-  setFontSize:function(el){st.rf=+el.dataset.v;save();applyFont();toast(t('saved'));if($('#sheet').classList.contains('open'))openFont();else render()},
-  setFontFamily:function(el){st.font=el.dataset.v;save();toast(t('saved'));if($('#sheet').classList.contains('open'))openFont();else render()},
+  setFontSize:function(el){
+    var anchor=readerAnchor();
+    st.rf=+el.dataset.v;save();applyFont();
+    if(view.screen==='reader'){pendingAnchor=anchor;render()}
+    if($('#sheet').classList.contains('open'))openFont();
+    else if(view.screen!=='reader')render();
+    toast(t('saved'));
+  },
+  setFontFamily:function(el){
+    var anchor=readerAnchor();
+    st.font=el.dataset.v;save();
+    if(view.screen==='reader'){pendingAnchor=anchor;render()}
+    if($('#sheet').classList.contains('open'))openFont();
+    else if(view.screen!=='reader')render();
+    toast(t('saved'));
+  },
   playSurah:function(el){playSurah(+el.dataset.s)},
   openReciters:function(){openReciters()},
   setReciter:function(el){st.reciter=+el.dataset.i;save();closeAllSheets();render();toast(t('reciter')+': '+RECITERS[st.reciter].name)},
@@ -1729,6 +1762,7 @@ if(window.matchMedia){
 }
 window.SirajApp={
   backupJSON:function(){return backupJSON()},
+  onBackupText:function(txt){applyBackup(txt)},
   applyBackup:function(txt){applyBackup(txt)},
   onAndroidBack:function(){
     if($('#sheet').classList.contains('open')){closeSheet();return true}
@@ -1931,6 +1965,52 @@ SCREENS.khatma=function(){
 };
 
 
+/* ---------------- reader anchor + reminders ---------------- */
+function readerAnchor(){
+  if(view.screen!=='reader')return null;
+  var scr=$('#screen'),top=scr.scrollTop,best=null,off=0;
+  $$('.ayah',scr).forEach(function(el){if(el.offsetTop<=top+60){best=el;off=top-el.offsetTop}});
+  return best?{id:best.id,off:off}:null;
+}
+var pendingAnchor=null;
+function restoreReaderAnchor(a){
+  if(!a)return;
+  var apply=function(){
+    var scr=$('#screen'),el=document.getElementById(a.id);
+    if(el)scr.scrollTop=Math.max(0,el.offsetTop+a.off);
+  };
+  setTimeout(apply,60);
+  setTimeout(apply,220);
+}
+function prayerAlarmsJSON(){
+  var p=prayerCache();
+  if(!p||!p.timings)return '[]';
+  var out=[],now=Date.now(),d=new Date();
+  [['Fajr','fajr'],['Dhuhr','dhuhr'],['Asr','asr'],['Maghrib','maghrib'],['Isha','isha']].forEach(function(k){
+    var hm=p.timings[k[0]];if(!hm)return;
+    var parts=hm.split(':');
+    var dt=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+parts[0],+parts[1],0,0);
+    if(dt.getTime()<=now)return;
+    out.push({t:dt.getTime(),title:t(k[1]),body:(st.city.name||'')});
+  });
+  return JSON.stringify(out);
+}
+function applyNotifSettings(){
+  if(!(window.SirajNative&&window.SirajNative.setPrayerAlarms))return;
+  try{
+    if(st.notifPrayer)window.SirajNative.setPrayerAlarms(prayerAlarmsJSON());
+    else window.SirajNative.cancelPrayerAlarms();
+    window.SirajNative.setAdhkarAlarms(!!st.notifAdhkar);
+  }catch(e){}
+}
+function pushWidget(){
+  try{
+    if(!(window.SirajNative&&window.SirajNative.setWidgetAyah))return;
+    var w=ayahOfDay();
+    window.SirajNative.setWidgetAyah(w.text,refLabel(w.s,w.a));
+  }catch(e){}
+}
+
 /* ---------------- hijri calendar ---------------- */
 var HIJRI_M=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 var HIJRI_M_EN=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhira','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qada','Dhu al-Hijja'];
@@ -2100,7 +2180,7 @@ function shareCardImage(){
 /* ---------------- backup + export ---------------- */
 var BACKUP_KEYS=['fav','marks','hifz','stats','ach','last','wird','khatmaPage','tasbeeh','favAdhkar','city','reciter','ayahReciter','trans','lang','theme','rf','font'];
 function backupJSON(){
-  var o={app:'siraj',version:'1.3.0',at:new Date().toISOString(),state:{}};
+  var o={app:'siraj',version:'1.4.0',at:new Date().toISOString(),state:{}};
   BACKUP_KEYS.forEach(function(k){if(st[k]!==undefined)o.state[k]=st[k]});
   return JSON.stringify(o,null,1);
 }
@@ -2128,6 +2208,10 @@ function applyBackup(txt){
   save();applyTheme();applyLang();applyFont();render();toast(t('backup_restored'));
 }
 function doRestore(){
+  if(window.SirajNative&&window.SirajNative.pickBackup){
+    toast(t('choose_backup'));
+    window.SirajNative.pickBackup();return;
+  }
   if(window.SirajNative&&window.SirajNative.readBackup){
     var s=window.SirajNative.readBackup();
     if(!s){toast(t('no_backup'));return}
@@ -2164,7 +2248,13 @@ load();
 applyTheme();applyLang();applyFont();
 try{checkAch()}catch(e){}
 render();
-loadPrayer(function(){if(view.screen==='home'||view.screen==='prayer')render()});
+setTimeout(function(){
+  loadPrayer(function(){
+    if(view.screen==='home'||view.screen==='prayer')render();
+    applyNotifSettings();
+  });
+},700);
+pushWidget();
 })();
 </script>
 </body>
